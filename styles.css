@@ -3474,7 +3474,7 @@
             background: #ffffff;
             padding: 0.75rem 0.75rem 1.4rem 0.75rem;
             border-radius: 0.18rem;
-            box-shadow: 
+            box-shadow:
                 0 8px 16px -12px rgba(59, 45, 32, 0.5),
                 0 2px 4px rgba(59, 45, 32, 0.05);
             border: 1px solid rgba(90, 70, 51, 0.09);
@@ -3506,23 +3506,29 @@
         .amb-polaroid-card:nth-child(4n+1) {
             transform: rotate(-1.5deg) translateY(0);
         }
+
         .amb-polaroid-card:nth-child(4n+2) {
             transform: rotate(1.2deg) translateY(3px);
         }
+
         .amb-polaroid-card:nth-child(4n+2)::before {
             transform: translateX(-50%) rotate(4deg);
             background: rgba(212, 179, 146, 0.45);
         }
+
         .amb-polaroid-card:nth-child(4n+3) {
             transform: rotate(-0.8deg) translateY(-2px);
         }
+
         .amb-polaroid-card:nth-child(4n+3)::before {
             transform: translateX(-50%) rotate(-2deg);
             background: rgba(196, 189, 166, 0.5);
         }
+
         .amb-polaroid-card:nth-child(4n+4) {
             transform: rotate(2deg) translateY(1px);
         }
+
         .amb-polaroid-card:nth-child(4n+4)::before {
             transform: translateX(-50%) rotate(5deg);
             background: rgba(224, 209, 186, 0.45);
@@ -3531,7 +3537,7 @@
         /* Hover animation */
         .amb-polaroid-card:hover {
             transform: scale(1.05) rotate(0deg) translateY(-6px);
-            box-shadow: 
+            box-shadow:
                 0 20px 30px -15px rgba(59, 45, 32, 0.32),
                 0 4px 10px rgba(59, 45, 32, 0.08);
             z-index: 10;
@@ -3649,10 +3655,12 @@
             .amb-scrapbook-container {
                 padding: 1rem;
             }
+
             .amb-polaroid-board {
                 column-count: 2;
                 column-gap: 0.9rem;
             }
+
             .amb-caption-text {
                 font-size: 0.88rem;
             }
@@ -3663,13 +3671,16 @@
                 column-count: 1;
                 column-gap: 0;
             }
+
             .amb-polaroid-card {
                 margin-bottom: 1.25rem;
             }
+
             .amb-caption-text {
                 font-size: 0.82rem;
                 line-height: 1.4;
             }
+
             .amb-stat-number {
                 font-size: 1.6rem;
             }
@@ -5151,6 +5162,14 @@
 
         #logos-track {
             will-change: transform;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+
+        #logos-track.is-dragging {
+            cursor: grabbing;
         }
 
         #logos-track img {
@@ -5162,6 +5181,15 @@
         #logos-track div:hover img {
             opacity: 1;
             filter: brightness(1.08) drop-shadow(0 4px 12px rgba(124, 74, 10, 0.3));
+            transform: scale(1.05);
+        }
+
+        #logos-track img.vtvcab-logo {
+            filter: brightness(1.08) drop-shadow(0 0 1.6px rgba(124, 74, 10, 0.72)) drop-shadow(0 4px 12px rgba(124, 74, 10, 0.45));
+        }
+
+        #logos-track div:hover img.vtvcab-logo {
+            filter: brightness(1.08) drop-shadow(0 0 1.6px rgba(124, 74, 10, 0.72)) drop-shadow(0 4px 12px rgba(124, 74, 10, 0.45));
             transform: scale(1.05);
         }
 
@@ -6424,7 +6452,8 @@
         .magazine-book {
             position: relative;
             width: 100%;
-            aspect-ratio: 16/9; /* Đổi thành tỷ lệ 16:9 để khớp chuẩn hình ảnh ngang */
+            aspect-ratio: 16/9;
+            /* Đổi thành tỷ lệ 16:9 để khớp chuẩn hình ảnh ngang */
             background: #fff;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), inset 0 0 40px rgba(0, 0, 0, 0.03);
             border-radius: 4px;
@@ -6577,7 +6606,8 @@
             position: absolute;
             top: 0;
             width: 200%;
-            max-width: none; /* Ghi đè max-width: 100% của CSS globals reset */
+            max-width: none;
+            /* Ghi đè max-width: 100% của CSS globals reset */
             height: 100%;
             object-fit: cover;
             transition: transform 0.6s ease;
@@ -6665,7 +6695,8 @@
         }
 
         .magazine-page strong {
-            color: #f59e0b; /* Màu vàng cam ấm tạo điểm nhấn */
+            color: #f59e0b;
+            /* Màu vàng cam ấm tạo điểm nhấn */
             font-weight: 700;
         }
 
@@ -6673,13 +6704,15 @@
             .mag-img-split {
                 height: 50% !important;
             }
+
             .mag-text-split-left,
             .mag-text-split-right {
                 position: static !important;
                 height: 50% !important;
                 width: 100% !important;
                 padding: 1rem !important;
-                background: #111111; /* Đổi thành màu tối để không đè chữ gốc của ảnh */
+                background: #111111;
+                /* Đổi thành màu tối để không đè chữ gốc của ảnh */
                 transform: translateY(0) !important;
                 box-sizing: border-box;
                 display: flex;
@@ -6687,10 +6720,12 @@
                 justify-content: center;
                 overflow-y: auto;
             }
+
             .magazine-page .mag-title {
                 font-size: 1.05rem;
                 margin-bottom: 0.1rem;
             }
+
             .magazine-page .mag-role,
             .magazine-page .mag-desc {
                 font-size: 0.78rem;
@@ -6823,8 +6858,15 @@
         }
 
         @keyframes mag-pulse-end {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(175, 130, 71, 0.25); }
-            50% { box-shadow: 0 0 0 6px rgba(175, 130, 71, 0); }
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(175, 130, 71, 0.25);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(175, 130, 71, 0);
+            }
         }
 
         @media (max-width: 768px) {
@@ -7017,5 +7059,492 @@
 
             .alt-video-image-box {
                 width: 100%;
+            }
+        }
+
+        /* ========================================
+           SECTION 01 - Embassy of Viet Nam in Myanmar
+           Diplomatic Dossier Layout Styles
+           ======================================== */
+        .diplomatic-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 1.75rem;
+            align-items: stretch;
+        }
+
+        /* Dossier badge on the left */
+        .diplomatic-dossier-card {
+            background: linear-gradient(150deg, #fffefb 0%, #f7f1e5 100%);
+            border: 1px solid rgba(90, 70, 51, 0.15);
+            border-radius: 0.8rem;
+            padding: 1.25rem 1.1rem;
+            box-shadow:
+                0 10px 22px -16px rgba(59, 45, 32, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diplomatic-dossier-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #c4956a, #8d6a48, #c4956a);
+        }
+
+        .dossier-crest-wrap {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid rgba(90, 70, 51, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px -10px rgba(59, 45, 32, 0.35);
+            margin-bottom: 1rem;
+            padding: 0.4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .diplomatic-dossier-card:hover .dossier-crest-wrap {
+            transform: scale(1.04);
+        }
+
+        .dossier-crest {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .dossier-meta-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-bottom: 1.2rem;
+            border-top: 1px dashed rgba(90, 70, 51, 0.18);
+            border-bottom: 1px dashed rgba(90, 70, 51, 0.18);
+            padding: 0.75rem 0;
+        }
+
+        .dossier-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+
+        .dossier-label {
+            font-size: 0.6rem;
+            color: #8c7b6c;
+            font-family: 'NormalAmpersand', 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .dossier-val {
+            font-size: 0.8rem;
+            color: #3f3022;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Ink Seal Stamp Effect */
+        .dossier-stamp-seal {
+            border: 2px solid rgba(196, 106, 106, 0.55);
+            color: rgba(196, 106, 106, 0.85);
+            font-family: 'NormalAmpersand', 'Inter', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            padding: 0.2rem 0.45rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            transform: rotate(-8deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.1;
+            margin-top: auto;
+            align-self: flex-end;
+            margin-right: 0.1rem;
+            box-shadow: 0 0 2px rgba(196, 106, 106, 0.1);
+        }
+
+        /* Details layout on the right */
+        .diplomatic-dossier-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.25rem;
+        }
+
+        .diplomatic-intro-quote {
+            margin: 0;
+            font-family: 'NormalAmpersand', 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #5a4633;
+            line-height: 1.45;
+            position: relative;
+            padding-left: 1.25rem;
+            border-left: 3px solid #c4956a;
+            font-weight: 500;
+        }
+
+        .diplomatic-pillars {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .diplomatic-pillar-card {
+            background: #ffffff;
+            border: 1px solid rgba(90, 70, 51, 0.08);
+            border-radius: 0.55rem;
+            padding: 0.9rem 1.1rem;
+            display: flex;
+            gap: 0.85rem;
+            align-items: flex-start;
+            box-shadow: 0 4px 12px -8px rgba(59, 45, 32, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .diplomatic-pillar-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px -8px rgba(59, 45, 32, 0.3);
+            border-color: rgba(196, 149, 106, 0.35);
+        }
+
+        .pillar-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #c4956a;
+            margin-top: 0.4rem;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 4px rgba(196, 149, 106, 0.2);
+        }
+
+        .pillar-text-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .pillar-title {
+            margin: 0;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #5a3e1b;
+            font-family: 'NormalAmpersand', 'Inter', sans-serif;
+        }
+
+        .pillar-desc {
+            margin: 0;
+            font-size: 0.88rem;
+            color: #5a4633;
+            line-height: 1.45;
+        }
+
+        /* Full-width meeting showcase frame */
+        .diplomatic-meeting-frame {
+            margin-left: 0;
+            margin-right: 0;
+            margin-bottom: 0;
+            padding: 0.65rem 0.65rem 0.75rem;
+            background: linear-gradient(150deg, #fffefb 0%, #f7f1e5 100%);
+            border: 1px solid rgba(90, 70, 51, 0.15);
+            border-radius: 0.8rem;
+            box-shadow:
+                0 10px 22px -16px rgba(59, 45, 32, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .diplomatic-meeting-frame:hover {
+            border-color: rgba(196, 149, 106, 0.42);
+            box-shadow:
+                0 14px 26px -16px rgba(59, 45, 32, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+        }
+
+        .diplomatic-meeting-img-wrap {
+            overflow: hidden;
+            border-radius: 0.5rem;
+            background: #1b1612;
+        }
+
+        .diplomatic-meeting-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.35s ease;
+        }
+
+        .diplomatic-meeting-frame:hover .diplomatic-meeting-img {
+            transform: scale(1.012);
+        }
+
+        .diplomatic-meeting-caption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.6rem 0.25rem 0;
+        }
+
+        .diplomatic-meeting-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.65rem;
+        }
+
+        .diplomatic-meeting-text {
+            font-size: 0.86rem;
+            color: #5a4633;
+            font-weight: 500;
+        }
+
+        .diplomatic-meeting-hint {
+            font-size: 0.72rem;
+            color: #8c7b6c;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 900px) {
+            .diplomatic-layout {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+
+            .diplomatic-dossier-card {
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 1.5rem;
+                padding: 1.1rem;
+            }
+
+            .dossier-crest-wrap {
+                width: 85px;
+                height: 85px;
+                margin-bottom: 0;
+            }
+
+            .dossier-meta-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 1.25rem;
+                border-top: none;
+                border-bottom: none;
+                padding: 0;
+                margin-bottom: 0;
+            }
+
+            .dossier-stamp-seal {
+                position: absolute;
+                right: 1.1rem;
+                bottom: 1.1rem;
+                margin-top: 0;
+                margin-right: 0;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .diplomatic-dossier-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .dossier-crest-wrap {
+                margin-bottom: 1rem;
+            }
+
+            .dossier-meta-list {
+                justify-content: center;
+                width: 100%;
+                gap: 0.75rem 1.25rem;
+            }
+
+            .dossier-stamp-seal {
+                position: static;
+                margin-top: 0.85rem;
+            }
+
+            .diplomatic-intro-quote {
+                font-size: 1rem;
+            }
+
+            .diplomatic-pillar-card {
+                padding: 0.8rem;
+            }
+
+            .diplomatic-meeting-hint {
+                display: none;
+            }
+        }
+
+        /* ========================================
+           VTVcab Experience Editorial Layout
+           ======================================== */
+        .elcom-title-logo.vtvcab-logo-title {
+            padding: 0.32rem;
+            filter: brightness(1.06) drop-shadow(0 0 1.3px rgba(124, 74, 10, 0.72)) drop-shadow(0 2px 6px rgba(124, 74, 10, 0.38));
+        }
+
+        .vtvcab-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        .vtvcab-panel {
+            position: relative;
+            background: linear-gradient(155deg, #fffefb 0%, #f7f1e5 100%);
+            border: 1px solid rgba(90, 70, 51, 0.14);
+            border-radius: 0.85rem;
+            padding: 1.35rem 1.35rem 1.25rem;
+            box-shadow:
+                0 10px 22px -16px rgba(59, 45, 32, 0.32),
+                0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            overflow: hidden;
+        }
+
+        .vtvcab-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3.5px;
+            background: linear-gradient(90deg, #c4956a, #8d6a48, #c4956a);
+        }
+
+        .vtvcab-section-label {
+            display: inline-block;
+            margin-bottom: 0.95rem;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #8c6b4a;
+            font-family: 'NormalAmpersand', 'Inter', sans-serif;
+            border-bottom: 1px dashed rgba(90, 70, 51, 0.22);
+            padding-bottom: 0.35rem;
+        }
+
+        .vtvcab-bullet-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .vtvcab-bullet-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(90, 70, 51, 0.08);
+            border-radius: 0.55rem;
+            padding: 0.72rem 0.9rem;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .vtvcab-bullet-item:hover {
+            transform: translateY(-1px);
+            border-color: rgba(196, 149, 106, 0.35);
+            box-shadow: 0 6px 14px -10px rgba(59, 45, 32, 0.28);
+        }
+
+        .vtvcab-bullet-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #b67e46;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 3px rgba(182, 126, 70, 0.18);
+        }
+
+        .vtvcab-bullet-item p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.52;
+            color: #4a3a2a;
+        }
+
+        .vtvcab-outputs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+
+        .vtvcab-stat-card {
+            background: #ffffff;
+            border: 1px solid rgba(90, 70, 51, 0.1);
+            border-radius: 0.65rem;
+            padding: 0.95rem 0.95rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            box-shadow: 0 4px 12px -8px rgba(59, 45, 32, 0.2);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .vtvcab-stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(196, 149, 106, 0.42);
+            box-shadow: 0 10px 18px -10px rgba(59, 45, 32, 0.28);
+        }
+
+        .vtvcab-stat-value {
+            font-size: 1.65rem;
+            font-weight: 800;
+            line-height: 1.05;
+            color: #7c4a0a;
+            letter-spacing: -0.02em;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        .vtvcab-stat-desc {
+            margin: 0;
+            font-size: 0.83rem;
+            line-height: 1.44;
+            color: #5a4633;
+        }
+
+        @media (max-width: 900px) {
+            .vtvcab-layout {
+                grid-template-columns: 1fr;
+                gap: 1.15rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .vtvcab-panel {
+                padding: 1.1rem 1rem 1rem;
+            }
+
+            .vtvcab-outputs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vtvcab-stat-value {
+                font-size: 1.45rem;
             }
         }

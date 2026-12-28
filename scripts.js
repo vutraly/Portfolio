@@ -567,25 +567,42 @@ function setupLogosScroll() {
     const logosHTML = track.innerHTML;
     track.innerHTML = logosHTML + logosHTML;
 
+    track.querySelectorAll('img').forEach((img) => {
+        img.setAttribute('draggable', 'false');
+    });
+
     let position = 0;
     const speed = 90;
+    const dragMultiplier = 1.6;
     let lastTime = performance.now();
     let isHovered = false;
+    let isDragging = false;
+    let startX = 0;
+    let startPosition = 0;
+
+    function wrapPosition() {
+        const trackWidth = track.scrollWidth / 2;
+        if (trackWidth <= 0) return;
+        while (position <= -trackWidth) {
+            position += trackWidth;
+        }
+        while (position > 0) {
+            position -= trackWidth;
+        }
+    }
+
+    function applyTransform() {
+        track.style.transform = `translateX(${position}px)`;
+    }
 
     function animate(currentTime) {
-        if (!isHovered) {
+        if (!isHovered && !isDragging) {
             const deltaTime = (currentTime - lastTime) / 1000;
-            lastTime = currentTime;
-
             position -= speed * deltaTime;
-
-            const trackWidth = track.scrollWidth / 2;
-            if (Math.abs(position) >= trackWidth) {
-                position = 0;
-            }
-
-            track.style.transform = `translateX(${position}px)`;
+            wrapPosition();
+            applyTransform();
         }
+        lastTime = currentTime;
 
         requestAnimationFrame(animate);
     }
@@ -599,6 +616,49 @@ function setupLogosScroll() {
         isHovered = false;
         lastTime = performance.now();
     });
+
+    // Hold and drag left/right to scroll faster
+    track.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        isDragging = true;
+        startX = e.clientX;
+        startPosition = position;
+        track.classList.add('is-dragging');
+        if (track.setPointerCapture) {
+            try {
+                track.setPointerCapture(e.pointerId);
+            } catch (_) {
+                // Ignore if capture fails on unsupported events
+            }
+        }
+    });
+
+    track.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - startX;
+        position = startPosition + deltaX * dragMultiplier;
+        wrapPosition();
+        applyTransform();
+    });
+
+    function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('is-dragging');
+        if (e && track.releasePointerCapture && track.hasPointerCapture && track.hasPointerCapture(e.pointerId)) {
+            try {
+                track.releasePointerCapture(e.pointerId);
+            } catch (_) {
+                // Ignore
+            }
+        }
+        isHovered = Boolean(e && e.pointerType === 'mouse' && track.matches(':hover'));
+        lastTime = performance.now();
+    }
+
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('dragstart', (e) => e.preventDefault());
 
     // Start animation
     requestAnimationFrame(animate);
