@@ -7583,40 +7583,391 @@
         }
 
         /* ========================================
-           Google Student Ambassador Editorial Layout
+           Communication Ambassador Editorial Bento Grid
            ======================================== */
-        .gsa-showcase {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
+        .amb-bento-shell {
+            padding: 1rem;
+            border-radius: 1.1rem;
+            background: linear-gradient(155deg, #fffefb 0%, #f5efe3 100%);
+            border: 1px solid rgba(90, 70, 51, 0.14);
+            box-shadow:
+                0 14px 32px -22px rgba(59, 45, 32, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.65) inset;
         }
 
-        .gsa-portrait-frame {
-            width: 100%;
-            max-width: 340px;
+        .amb-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .amb-bento-item {
+            position: relative;
             margin: 0;
-            padding: 0.6rem 0.6rem 0.65rem;
-            background: linear-gradient(155deg, #fffefb 0%, #f7f1e5 100%);
-            border: 1px solid rgba(90, 70, 51, 0.15);
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            background: #1b1612;
+            border: 1px solid rgba(90, 70, 51, 0.14);
+            box-shadow: 0 6px 16px -12px rgba(27, 22, 18, 0.35);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .amb-bento-item.amb-bento-hero {
+            grid-column: span 2;
+            grid-row: span 2;
+            border-radius: 0.9rem;
+        }
+
+        .amb-bento-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(196, 149, 106, 0.55);
+            box-shadow: 0 16px 28px -16px rgba(45, 36, 29, 0.45);
+        }
+
+        .amb-bento-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .amb-bento-img.amb-bento-img-top {
+            object-position: center 14%;
+        }
+
+        .amb-bento-item:hover .amb-bento-img {
+            transform: scale(1.045);
+        }
+
+        .amb-bento-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0.7rem 0.75rem;
+            background: linear-gradient(180deg, rgba(27, 22, 18, 0.38) 0%, rgba(27, 22, 18, 0) 38%, rgba(27, 22, 18, 0.62) 100%);
+            opacity: 0;
+            transition: opacity 0.28s ease;
+            pointer-events: none;
+        }
+
+        .amb-bento-item:hover .amb-bento-overlay {
+            opacity: 1;
+        }
+
+        .amb-bento-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.16rem 0.52rem;
+            border-radius: 999px;
+            background: rgba(255, 254, 251, 0.9);
+            color: #42352b;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            backdrop-filter: blur(4px);
+        }
+
+        .amb-bento-tag {
+            color: #fffefb;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* Integrated 2×1 Impact Snapshot card */
+        .amb-bento-stat {
+            grid-column: span 2;
+            align-self: stretch;
             border-radius: 0.85rem;
+            padding: 1.25rem 1.45rem;
+            background:
+                radial-gradient(circle at top right, rgba(230, 184, 120, 0.22), transparent 55%),
+                linear-gradient(145deg, #2d241d 0%, #42352b 65%, #564436 100%);
+            border: 1px solid rgba(230, 184, 120, 0.28);
+            box-shadow: 0 12px 26px -16px rgba(27, 22, 18, 0.55);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.7rem;
+            color: #f7f1e5;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .amb-bento-stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .amb-bento-kicker {
+            display: inline-block;
+            padding: 0.18rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(230, 184, 120, 0.16);
+            border: 1px solid rgba(230, 184, 120, 0.38);
+            color: #f0cfa0;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        .amb-bento-stat-metric {
+            display: flex;
+            align-items: baseline;
+            gap: 0.42rem;
+        }
+
+        .amb-bento-stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #f3cc8c;
+            letter-spacing: -0.02em;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        .amb-bento-stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: #e6dac8;
+        }
+
+        .amb-bento-stat-text {
+            margin: 0;
+            font-size: 0.87rem;
+            line-height: 1.54;
+            color: #efe7da;
+        }
+
+        .amb-bento-stat-text strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .amb-bento-shell {
+                padding: 0.75rem;
+            }
+
+            .amb-bento-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.65rem;
+            }
+
+            .amb-bento-stat {
+                order: -1;
+                grid-column: 1 / -1;
+                padding: 1.2rem 1.25rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .amb-bento-shell {
+                padding: 0.55rem;
+                border-radius: 0.85rem;
+            }
+
+            .amb-bento-grid {
+                gap: 0.5rem;
+            }
+
+            .amb-bento-item {
+                border-radius: 0.6rem;
+            }
+
+            .amb-bento-stat {
+                padding: 1rem 1.05rem;
+            }
+
+            .amb-bento-stat-number {
+                font-size: 1.7rem;
+            }
+
+            .amb-bento-stat-text {
+                font-size: 0.82rem;
+            }
+        }
+
+        /* ========================================
+           Google Student Ambassador Circular Ring Layout
+           ======================================== */
+        .gsa-showcase {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 312px 1fr;
+            grid-template-areas:
+                "red red red"
+                "green photo yellow"
+                "label label label";
+            gap: 1.35rem 1.25rem;
+            align-items: center;
+            padding: 2.3rem 0.75rem 1.25rem;
+            isolation: isolate;
+        }
+
+        .gsa-ring-svg {
+            position: absolute;
+            left: 50%;
+            top: 47%;
+            transform: translate(-50%, -50%);
+            width: min(760px, 98%);
+            height: auto;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .gsa-arc-caption-svg {
+            grid-area: label;
+            justify-self: center;
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            margin-top: -4.2rem;
+            overflow: visible;
+            pointer-events: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gsa-arc-label {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            opacity: 0.85;
+        }
+
+        .gsa-card {
+            position: relative;
+            z-index: 2;
+            border: 1.5px solid rgba(60, 64, 67, 0.12);
             box-shadow:
-                0 14px 28px -18px rgba(59, 45, 32, 0.4),
-                0 0 0 1px rgba(255, 255, 255, 0.65) inset;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+                0 14px 28px -18px rgba(60, 64, 67, 0.25),
+                0 2px 8px rgba(60, 64, 67, 0.05),
+                0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            backdrop-filter: blur(6px);
+            transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+        }
+
+        .gsa-card::before {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .gsa-card p {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.93rem;
+            line-height: 1.66;
+            color: #202124;
+        }
+
+        .gsa-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Red top arch card */
+        .gsa-card-red {
+            grid-area: red;
+            justify-self: center;
+            width: 100%;
+            max-width: 680px;
+            border-radius: 68px 68px 26px 26px;
+            padding: 1.35rem 3rem 1.2rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(255, 241, 240, 0.96) 0%, rgba(255, 255, 255, 0.96) 75%);
+            border-color: rgba(234, 67, 53, 0.3);
+            border-top: 5px solid #EA4335;
+        }
+
+        .gsa-card-red:hover {
+            border-color: rgba(234, 67, 53, 0.5);
+            box-shadow: 0 18px 34px -18px rgba(234, 67, 53, 0.38);
+        }
+
+        /* Green left crescent card */
+        .gsa-card-green {
+            grid-area: green;
+            border-radius: 76px 24px 24px 76px;
+            padding: 1.65rem 1.4rem 1.65rem 2.35rem;
+            text-align: left;
+            background: linear-gradient(135deg, rgba(237, 250, 241, 0.96) 0%, rgba(255, 255, 255, 0.96) 78%);
+            border-color: rgba(52, 168, 83, 0.32);
+            border-left: 5px solid #34A853;
+        }
+
+        .gsa-card-green:hover {
+            border-color: rgba(52, 168, 83, 0.55);
+            box-shadow: 0 18px 34px -18px rgba(52, 168, 83, 0.38);
+        }
+
+        /* Yellow right crescent card */
+        .gsa-card-yellow {
+            grid-area: yellow;
+            border-radius: 24px 76px 76px 24px;
+            padding: 1.65rem 2.35rem 1.65rem 1.4rem;
+            text-align: left;
+            background: linear-gradient(225deg, rgba(255, 249, 224, 0.97) 0%, rgba(255, 255, 255, 0.96) 78%);
+            border-color: rgba(251, 188, 4, 0.45);
+            border-right: 5px solid #FBBC04;
+        }
+
+        .gsa-card-yellow:hover {
+            border-color: rgba(251, 188, 4, 0.72);
+            box-shadow: 0 18px 34px -18px rgba(217, 154, 0, 0.36);
+        }
+
+        /* Center portrait photo (Google Blue anchor) */
+        .gsa-portrait-frame {
+            position: relative;
+            z-index: 3;
+            grid-area: photo;
+            width: 100%;
+            max-width: 320px;
+            justify-self: center;
+            margin: 0;
+            padding: 0.55rem 0.55rem 0.6rem;
+            background: linear-gradient(180deg, #eff5ff 0%, #ffffff 100%);
+            border: 2px solid rgba(66, 133, 244, 0.42);
+            border-radius: 1.55rem;
+            box-shadow:
+                0 0 0 8px rgba(66, 133, 244, 0.08),
+                0 20px 38px -18px rgba(66, 133, 244, 0.45);
+            transition: border-color 0.26s ease, box-shadow 0.26s ease, transform 0.26s ease;
         }
 
         .gsa-portrait-frame:hover {
-            border-color: rgba(196, 149, 106, 0.45);
+            transform: translateY(-3px);
+            border-color: rgba(66, 133, 244, 0.65);
             box-shadow:
-                0 18px 34px -18px rgba(59, 45, 32, 0.45),
-                0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+                0 0 0 10px rgba(66, 133, 244, 0.12),
+                0 24px 44px -18px rgba(66, 133, 244, 0.52);
         }
 
         .gsa-portrait-img-wrap {
             overflow: hidden;
-            border-radius: 0.55rem;
-            background: #f4efea;
+            border-radius: 1.15rem;
+            background: #eef4fe;
         }
 
         .gsa-portrait-img {
@@ -7635,129 +7986,86 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
-            padding: 0.55rem 0.2rem 0;
+            padding: 0.5rem 0.25rem 0;
+        }
+
+        .dossier-label.gsa-blue-label {
+            color: #1a73e8;
         }
 
         .gsa-caption-hint {
-            font-size: 0.72rem;
-            color: #8c7b6c;
-            letter-spacing: 0.04em;
+            font-size: 0.68rem;
+            color: #5f6368;
+            letter-spacing: 0.03em;
             white-space: nowrap;
         }
 
-        .gsa-summary-card {
-            position: relative;
-            width: 100%;
-            max-width: 780px;
-            background:
-                radial-gradient(circle at top right, rgba(66, 133, 244, 0.07), transparent 45%),
-                radial-gradient(circle at bottom left, rgba(52, 168, 83, 0.06), transparent 45%),
-                #ffffff;
-            border: 1px solid rgba(60, 64, 67, 0.14);
-            border-radius: 1.25rem;
-            padding: 1.65rem 1.55rem 1.45rem;
-            box-shadow:
-                0 14px 32px -20px rgba(26, 115, 232, 0.24),
-                0 2px 8px rgba(60, 64, 67, 0.05);
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            overflow: hidden;
+        @media (max-width: 900px) {
+            .gsa-showcase {
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas:
+                    "red red"
+                    "photo photo"
+                    "green yellow"
+                    "label label";
+                padding: 1.5rem 0.25rem 1.25rem;
+            }
+
+            .gsa-ring-svg {
+                width: min(520px, 98%);
+                top: 48%;
+            }
+
+            .gsa-card-red {
+                border-radius: 40px 40px 22px 22px;
+                padding: 1.2rem 1.9rem 1.1rem;
+            }
+
+            .gsa-card-green,
+            .gsa-card-yellow {
+                border-radius: 1.35rem;
+                padding: 1.25rem 1.25rem;
+            }
+
+            .gsa-portrait-frame {
+                max-width: 330px;
+            }
         }
 
-        .gsa-summary-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(
-                90deg,
-                #4285F4 0%,
-                #4285F4 25%,
-                #EA4335 25%,
-                #EA4335 50%,
-                #FBBC04 50%,
-                #FBBC04 75%,
-                #34A853 75%,
-                #34A853 100%
-            );
-        }
+        @media (max-width: 640px) {
+            .gsa-showcase {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "red"
+                    "photo"
+                    "green"
+                    "yellow"
+                    "label";
+                padding: 0.5rem 0 0.75rem;
+            }
 
-        .gsa-summary-card p {
-            position: relative;
-            margin: 0;
-            padding: 0.9rem 1.1rem 0.9rem 2.35rem;
-            border-radius: 0.85rem;
-            background: #f8f9fa;
-            border: 1px solid rgba(60, 64, 67, 0.08);
-            font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.95rem;
-            line-height: 1.68;
-            color: #202124;
-            transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-        }
+            .gsa-ring-svg {
+                display: none;
+            }
 
-        .gsa-summary-card p::before {
-            content: "";
-            position: absolute;
-            left: 1rem;
-            top: 1.38rem;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #4285F4;
-            box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.16);
-        }
+            .gsa-arc-caption-svg {
+                max-width: 100%;
+                margin-top: 0;
+            }
 
-        .gsa-summary-card p:nth-child(2)::before {
-            background: #EA4335;
-            box-shadow: 0 0 0 4px rgba(234, 67, 53, 0.15);
-        }
+            .gsa-card-red,
+            .gsa-card-green,
+            .gsa-card-yellow {
+                border-radius: 1.1rem;
+                padding: 1.1rem 1.15rem;
+                text-align: left;
+            }
 
-        .gsa-summary-card p:nth-child(3)::before {
-            background: #34A853;
-            box-shadow: 0 0 0 4px rgba(52, 168, 83, 0.16);
-        }
-
-        .gsa-summary-card p:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px -10px rgba(60, 64, 67, 0.22);
-        }
-
-        .gsa-summary-card p:nth-child(1):hover {
-            background: #f4f8ff;
-            border-color: rgba(66, 133, 244, 0.28);
-        }
-
-        .gsa-summary-card p:nth-child(2):hover {
-            background: #fff7f6;
-            border-color: rgba(234, 67, 53, 0.26);
-        }
-
-        .gsa-summary-card p:nth-child(3):hover {
-            background: #f3fbf5;
-            border-color: rgba(52, 168, 83, 0.28);
-        }
-
-        @media (max-width: 550px) {
             .gsa-portrait-frame {
                 max-width: 100%;
             }
 
-            .gsa-summary-card {
-                padding: 1.25rem 0.95rem 1.05rem;
-                border-radius: 1rem;
-            }
-
-            .gsa-summary-card p {
-                padding: 0.8rem 0.9rem 0.8rem 2rem;
+            .gsa-card p {
                 font-size: 0.9rem;
-            }
-
-            .gsa-summary-card p::before {
-                left: 0.85rem;
-                top: 1.24rem;
             }
         }

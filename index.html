@@ -1161,28 +1161,64 @@
                         </div>
 
                         <div class="gsa-showcase mt-6">
-                            <figure class="gsa-portrait-frame" data-aos="fade-up" data-aos-delay="120">
+                            <!-- Decorative oversized circular Google-inspired ring -->
+                            <svg class="gsa-ring-svg" viewBox="0 0 700 700" aria-hidden="true">
+                                <circle cx="350" cy="350" r="326" fill="none" stroke="rgba(60, 64, 67, 0.08)"
+                                    stroke-width="1.5" stroke-dasharray="5 9" />
+                                <!-- Top Red Arc -->
+                                <path d="M 142,175 A 272,272 0 0,1 558,175" fill="none" stroke="#EA4335"
+                                    stroke-width="26" stroke-linecap="round" opacity="0.18" />
+                                <!-- Right Yellow Arc -->
+                                <path d="M 594,230 A 272,272 0 0,1 572,508" fill="none" stroke="#FBBC04"
+                                    stroke-width="26" stroke-linecap="round" opacity="0.24" />
+                                <!-- Left Green Arc -->
+                                <path d="M 128,508 A 272,272 0 0,1 106,230" fill="none" stroke="#34A853"
+                                    stroke-width="26" stroke-linecap="round" opacity="0.18" />
+                                <!-- Bottom Blue Arc -->
+                                <path d="M 192,572 A 272,272 0 0,0 508,572" fill="none" stroke="#4285F4"
+                                    stroke-width="26" stroke-linecap="round" opacity="0.2" />
+                            </svg>
+
+                            <div class="gsa-card gsa-card-red" data-aos="fade-up" data-aos-delay="120">
+                                <p>Selected through a highly competitive, multi-stage nationwide selection process to
+                                    serve as an official Google Student Ambassador representing the Diplomatic Academy
+                                    of Vietnam (DAV).</p>
+                            </div>
+
+                            <div class="gsa-card gsa-card-green" data-aos="fade-up" data-aos-delay="150">
+                                <p>Spearheaded on-campus AI literacy and Gemini adoption initiatives to bridge the gap
+                                    between emerging AI technologies and student academic life.</p>
+                            </div>
+
+                            <figure class="gsa-portrait-frame" data-aos="fade-up" data-aos-delay="130">
                                 <div class="gsa-portrait-img-wrap">
                                     <img src="VTL_img/Google.jpg"
                                         alt="Official Google Student Ambassador Season 2 selection - Diplomatic Academy of Vietnam"
                                         loading="lazy" class="gsa-portrait-img js-static-zoom">
                                 </div>
                                 <figcaption class="gsa-portrait-caption">
-                                    <span class="dossier-label">OFFICIAL SELECTION</span>
+                                    <span class="dossier-label gsa-blue-label">OFFICIAL SELECTION</span>
                                     <span class="gsa-caption-hint">Click to enlarge</span>
                                 </figcaption>
                             </figure>
 
-                            <div class="gsa-summary-card" data-aos="fade-up" data-aos-delay="160">
-                                <p>Selected through a highly competitive, multi-stage nationwide selection process to
-                                    serve as an official Google Student Ambassador representing the Diplomatic Academy
-                                    of Vietnam (DAV).</p>
-                                <p>Spearheaded on-campus AI literacy and Gemini adoption initiatives to bridge the gap
-                                    between emerging AI technologies and student academic life.</p>
+                            <div class="gsa-card gsa-card-yellow" data-aos="fade-up" data-aos-delay="170">
                                 <p>Executed four core program pillars: Social Content Creation, Campus Workshops,
                                     Campus Campaigns, and Peer-to-Peer Engagement while participating in monthly
                                     training sessions with Google experts and tracking community impact KPIs.</p>
                             </div>
+
+                            <svg class="gsa-arc-caption-svg" viewBox="0 0 680 165" aria-hidden="true">
+                                <defs>
+                                    <path id="gsa-bottom-arc" d="M 60,22 A 390,390 0 0,0 620,22" />
+                                </defs>
+                                <text class="gsa-arc-label" fill="#1a73e8" font-size="14" font-weight="700"
+                                    letter-spacing="3.2">
+                                    <textPath href="#gsa-bottom-arc" startOffset="50%" text-anchor="middle">
+                                        GOOGLE STUDENT AMBASSADOR • SEASON 2 • DAV 2026
+                                    </textPath>
+                                </text>
+                            </svg>
                         </div>
                     </div>
                 </div>
@@ -1283,151 +1319,158 @@
                             Ambassador</h3>
                         <p class="text-md font-semibold text-warm-600 mb-1">Role: Communication ambassador for 10+
                             events and youth-oriented organizations.</p>
-                        <div class="amb-scrapbook-container mt-5" data-aos="fade-up" data-aos-delay="100">
-                            <div class="amb-polaroid-board">
-                                <div class="amb-polaroid-card">
+                        <div class="amb-bento-shell mt-5" data-aos="fade-up" data-aos-delay="100">
+                            <div class="amb-bento-grid">
+                                <!-- Row 1–2: Hero 01 + 02–05 -->
+                                <figure class="amb-bento-item amb-bento-hero">
                                     <img src="VTL_img/dstt/1.jpg" alt="Communication Ambassador campaign visual 1"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">01</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">01</span>
+                                        <span class="amb-bento-tag">Featured Campaign</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item">
                                     <img src="VTL_img/dstt/2.jpg" alt="Communication Ambassador campaign visual 2"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">02</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">02</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item">
                                     <img src="VTL_img/dstt/3.jpg" alt="Communication Ambassador campaign visual 3"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">03</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">03</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item">
                                     <img src="VTL_img/dstt/4.jpg" alt="Communication Ambassador campaign visual 4"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">04</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">04</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item">
                                     <img src="VTL_img/dstt/5.jpg" alt="Communication Ambassador campaign visual 5"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">05</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/6.jpg" alt="Communication Ambassador campaign visual 6"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">06</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/7.jpg" alt="Communication Ambassador campaign visual 7"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">07</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/8.jpg" alt="Communication Ambassador campaign visual 8"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">08</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/9.jpg" alt="Communication Ambassador campaign visual 9"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">09</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/10.jpg" alt="Communication Ambassador campaign visual 10"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">10</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/11.jpg" alt="Communication Ambassador campaign visual 11"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">11</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/12.jpg" alt="Communication Ambassador campaign visual 12"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">12</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/13.jpg" alt="Communication Ambassador campaign visual 13"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">13</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/14.jpg" alt="Communication Ambassador campaign visual 14"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">14</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/15.jpg" alt="Communication Ambassador campaign visual 15"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">15</span>
-                                    </div>
-                                </div>
-                                <div class="amb-polaroid-card">
-                                    <img src="VTL_img/dstt/16.jpg" alt="Communication Ambassador campaign visual 16"
-                                        loading="lazy" class="amb-polaroid-img js-static-zoom">
-                                    <div class="amb-polaroid-meta">
-                                        <span class="amb-polaroid-tag">Campaign Visual</span>
-                                        <span class="amb-polaroid-num">16</span>
-                                    </div>
-                                </div>
-                            </div>
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">05</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
 
-                            <!-- Caption area -->
-                            <div class="amb-caption-area">
-                                <div class="amb-caption-accent"></div>
-                                <p class="amb-caption-text">
-                                    <strong>Communication Ambassador</strong> for 10+ events and youth-oriented
-                                    organizations, contributing to increasing visibility and outreach of meaningful
-                                    programs and projects to young audiences.
-                                </p>
-                                <div class="amb-caption-stat">
-                                    <span class="amb-stat-number"><span class="count-up"
-                                            data-target="10">1</span>+</span>
-                                    <span class="amb-stat-label">events & organizations</span>
+                                <!-- Row 3: 06 + Editorial Stat Tile (2×1) + 07 -->
+                                <figure class="amb-bento-item">
+                                    <img src="VTL_img/dstt/6.jpg" alt="Communication Ambassador campaign visual 6"
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">06</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+                                <div class="amb-bento-stat">
+                                    <div class="amb-bento-stat-top">
+                                        <span class="amb-bento-kicker">Impact Snapshot</span>
+                                        <div class="amb-bento-stat-metric">
+                                            <span class="amb-bento-stat-number"><span class="count-up"
+                                                    data-target="10">1</span>+</span>
+                                            <span class="amb-bento-stat-label">events &amp; organizations</span>
+                                        </div>
+                                    </div>
+                                    <p class="amb-bento-stat-text">
+                                        <strong>Communication Ambassador</strong> for 10+ events and youth-oriented
+                                        organizations, contributing to increasing visibility and outreach of meaningful
+                                        programs and projects to young audiences.
+                                    </p>
                                 </div>
+                                <figure class="amb-bento-item">
+                                    <img src="VTL_img/dstt/7.jpg" alt="Communication Ambassador campaign visual 7"
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">07</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+
+                                <!-- Row 4–5: 08–09 + Hero 10 + 11–12 -->
+                                <figure class="amb-bento-item">
+                                    <img src="VTL_img/dstt/8.jpg" alt="Communication Ambassador campaign visual 8"
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">08</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item">
+                                    <img src="VTL_img/dstt/9.jpg" alt="Communication Ambassador campaign visual 9"
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">09</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item amb-bento-hero">
+                                    <img src="VTL_img/dstt/10.jpg" alt="Communication Ambassador campaign visual 10"
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">10</span>
+                                        <span class="amb-bento-tag">Featured Campaign</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item">
+                                    <img src="VTL_img/dstt/11.jpg" alt="Communication Ambassador campaign visual 11"
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">11</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item">
+                                    <img src="VTL_img/dstt/12.jpg" alt="Communication Ambassador campaign visual 12"
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">12</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+
+                                <!-- Row 6: 13–16 -->
+                                <figure class="amb-bento-item">
+                                    <img src="VTL_img/dstt/13.jpg" alt="Communication Ambassador campaign visual 13"
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">13</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item">
+                                    <img src="VTL_img/dstt/14.jpg" alt="Communication Ambassador campaign visual 14"
+                                        loading="lazy" class="amb-bento-img amb-bento-img-top js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">14</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item">
+                                    <img src="VTL_img/dstt/15.jpg" alt="Communication Ambassador campaign visual 15"
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">15</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="amb-bento-item">
+                                    <img src="VTL_img/dstt/16.jpg" alt="Communication Ambassador campaign visual 16"
+                                        loading="lazy" class="amb-bento-img js-static-zoom">
+                                    <figcaption class="amb-bento-overlay" aria-hidden="true">
+                                        <span class="amb-bento-num">16</span>
+                                        <span class="amb-bento-tag">Campaign Visual</span>
+                                    </figcaption>
+                                </figure>
                             </div>
                         </div>
                     </div>
