@@ -1007,10 +1007,11 @@ function initMagazineFlipbook() {
         "https://vtv.vn/cung-gioi-tre-viet-tiep-cau-chuyen-van-hoa-100250623115138698.htm",
         "https://vtv.vn/xa-hoi/theo-chan-dai-ta-nguyen-duc-luan-ve-mien-ky-uc-khang-chien-2025043017040165.htm",
         "https://www.elcom.com.vn/elcom-don-tiep-cuc-cong-nghiep-an-ninh-h08-toi-tham-va-lam-viec-1761706672?fbclid=IwY2xjawOTtUxleHRuA2FlbQIxMABicmlkETFFWmVFVUVybFNucTdhamtGc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHpFBiYv2rbF1L2Pdaxdoi69oXrMyffF5ckDLniuJ7lJvDQyoz5wcFQHwSF4__aem_8o17omcCI0wwmWCqWq9BQg",
-        "https://www.facebook.com/share/p/1PH2BH3Mir/"
+        "https://www.facebook.com/share/p/1PH2BH3Mir/",
+        "" // Article 5: paste Facebook post URL here when ready
     ];
 
-    const totalArticles = articleLinks.length; // 4
+    const totalArticles = articleLinks.length; // 5
 
     const pageFlip = new St.PageFlip(wrap, {
         width: 400,
@@ -1086,8 +1087,15 @@ function initMagazineFlipbook() {
         if (pageIndicator) {
             pageIndicator.innerText = (articleIndex + 1).toString();
         }
-        if (readBtn && articleLinks[articleIndex]) {
-            readBtn.href = articleLinks[articleIndex];
+        if (readBtn) {
+            const link = articleLinks[articleIndex];
+            if (link) {
+                readBtn.href = link;
+                readBtn.style.display = '';
+            } else {
+                readBtn.removeAttribute('href');
+                readBtn.style.display = 'none';
+            }
         }
         updateNavButtons(e.data);
     });
